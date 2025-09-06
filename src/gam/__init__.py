@@ -65334,7 +65334,7 @@ def printShowSharedDrives(users, useDomainAdminAccess=False):
                                                                        GAPI.NO_LIST_TEAMDRIVES_ADMINISTRATOR_PRIVILEGE,
                                                                        GAPI.FILE_NOT_FOUND],
                            q=query, useDomainAdminAccess=useDomainAdminAccess,
-                           fields='*', pageSize=100)
+                           fields='*', pageSize=GC.Values[GC.SHARED_DRIVES_MAX_RESULTS])
     except (GAPI.invalidQuery, GAPI.invalid, GAPI.queryRequiresAdminCredentials,
             GAPI.noListTeamDrivesAdministratorPrivilege, GAPI.fileNotFound) as e:
       entityActionFailedWarning([Ent.USER, user, Ent.SHAREDDRIVE, None], str(e), i, count)
@@ -65659,7 +65659,7 @@ def printShowSharedDriveACLs(users, useDomainAdminAccess=False):
         try:
           feed = callGAPIpages(userdrive.drives(), 'list', 'drives',
                                throwReasons=GAPI.DRIVE_USER_THROW_REASONS,
-                               fields='nextPageToken,drives(id,name,createdTime,orgUnitId)', pageSize=100)
+                               fields='nextPageToken,drives(id,name,createdTime,orgUnitId)', pageSize=GC.Values[GC.SHARED_DRIVES_MAX_RESULTS])
         except (GAPI.serviceNotAvailable, GAPI.authError, GAPI.domainPolicy):
           pass
     if feed is None:
@@ -65676,7 +65676,7 @@ def printShowSharedDriveACLs(users, useDomainAdminAccess=False):
                                                                          GAPI.QUERY_REQUIRES_ADMIN_CREDENTIALS,
                                                                          GAPI.NO_LIST_TEAMDRIVES_ADMINISTRATOR_PRIVILEGE],
                              q=query, useDomainAdminAccess=useDomainAdminAccess,
-                             fields='nextPageToken,drives(id,name,createdTime,orgUnitId)', pageSize=100)
+                             fields='nextPageToken,drives(id,name,createdTime,orgUnitId)', pageSize=GC.Values[GC.SHARED_DRIVES_MAX_RESULTS])
       except (GAPI.invalidQuery, GAPI.invalid, GAPI.queryRequiresAdminCredentials, GAPI.noListTeamDrivesAdministratorPrivilege) as e:
         entityActionFailedWarning([Ent.USER, user, Ent.SHAREDDRIVE, None], str(e), i, count)
         continue
