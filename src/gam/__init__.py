@@ -34289,6 +34289,7 @@ def doPrintGroupMembers():
   memberInfo = {}
   memberNames = {}
   unknownName = UNKNOWN
+  skipNotFound = False
   while Cmd.ArgumentsRemaining():
     myarg = getArgument()
     if myarg == 'todrive':
@@ -34355,6 +34356,8 @@ def doPrintGroupMembers():
       unknownName = getString(Cmd.OB_STRING)
     elif myarg == 'cachememberinfo':
       cacheMemberInfo = getBoolean()
+    elif myarg == 'skipnotfound':
+      skipNotFound = True
     else:
       FJQC.GetFormatJSONQuoteChar(myarg, False)
   if not typesSet:
@@ -34468,6 +34471,8 @@ def doPrintGroupMembers():
               csvPF.WriteRowNoFilter(fjrow)
             continue
           except GAPI.userNotFound:
+            if skipNotFound:
+              continue
             if memberOptions[MEMBEROPTION_MEMBERNAMES]:
               if people:
                 if memberId not in memberNames:
@@ -34477,6 +34482,8 @@ def doPrintGroupMembers():
               row['name'] = memberNames[memberId]
           except (GAPI.domainNotFound, GAPI.domainCannotUseApis, GAPI.forbidden,
                   GAPI.badRequest, GAPI.backendError, GAPI.systemError, GAPI.serviceNotAvailable, GAPI.failedPrecondition):
+            if skipNotFound:
+              continue
             if memberOptions[MEMBEROPTION_MEMBERNAMES] and cacheMemberInfo:
               memberNames[memberId] = unknownName
         elif memberType == Ent.TYPE_GROUP:

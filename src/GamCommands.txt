@@ -3911,7 +3911,7 @@ gam print group-members [todrive <ToDriveAttribute>*]
         [allschemas|(schemas|custom|customschemas <SchemaNameList>)]
         [(recursive [noduplicates])|includederivedmembership] [nogroupemail]
         [peoplelookup|(peoplelookupuser <EmailAddress>)]
-        [unknownname <String>] [cachememberinfo [Boolean]]
+        [unknownname <String>] [cachememberinfo [Boolean]] [skipnotfound]
         [formatjson [quotechar <Character>]]
 `gam show group-members
         [([domain|domains <DomainNameEntity>] ([member|showownedby <EmailItem>]|[(query <QueryGroup>)|(queries <QueryGroupList>)]))|
